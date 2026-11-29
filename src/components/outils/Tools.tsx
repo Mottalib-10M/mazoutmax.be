@@ -25,7 +25,8 @@ const wdName = (iso: string, l: L) => M.nomJour(M.weekday(iso), l);
 export const cts = (d: number, l: L) => `${d > 0 ? '+' : d < 0 ? '−' : '±'}${formatNumber(Math.abs(d) * 100, 1, l)} ${T(l, 'c', 'cent', 'c')}`;
 /** Montant signé avec un vrai signe moins (U+2212), jamais le trait d'union. */
 const sgEur = (x: number, l: L, d = 0) => `${x > 0.004 ? '+' : x < -0.004 ? '−' : ''}${eur(Math.abs(x), l, d)}`;
-const prodOpts = (keys: Prod[], l: L) => keys.map((k) => ({ value: k, label: M.NOM[k][l] }));
+// Noms courts : les noms complets (« Heating oil, under 2,000 litres ») étaient coupés une fois choisis sur mobile.
+const prodOpts = (keys: Prod[], l: L) => keys.map((k) => ({ value: k, label: M.COURT[k][l] }));
 
 /** Jour de référence : celui du build au premier rendu, puis celui de Bruxelles, borné au dernier jour publié. */
 export function useRefDay(refDay: string) {
@@ -162,7 +163,7 @@ export function DemainCalc({ lang = 'fr', refDay, famille = 'mazout', methodHref
     <Shell id={`demain-${famille}`} form={<>
       <StaleNote stale={stale} l={lang} />
       <Row2>
-        {keys.length > 1 ? <SelectField id={`demain-${famille}-produit`} label={T(lang, 'Produit', 'Product', 'Product')} value={k} onChange={(v) => { setK(v as Prod); setLitres(M.volumeType(v as Prod)); }} options={prodOpts(keys, lang)} /> : <div />}
+        {keys.length > 1 ? <SelectField className="max-sm:col-span-2" id={`demain-${famille}-produit`} label={T(lang, 'Produit', 'Product', 'Product')} value={k} onChange={(v) => { setK(v as Prod); setLitres(M.volumeType(v as Prod)); }} options={prodOpts(keys, lang)} /> : <div />}
         <NumberField id={`demain-${famille}-litres`} label={famille === 'mazout' ? T(lang, 'Litres commandés', 'Bestelde liters', 'Litres ordered') : T(lang, 'Litres du plein', 'Liters per tankbeurt', 'Litres per fill-up')} value={litres} onChange={setLitres} unit="L" max={50000} lang={lang} />
       </Row2>
       <Rows rows={[
@@ -265,7 +266,7 @@ export function HistoriqueTool({ lang = 'fr', refDay, famille = 'mazout' }: { la
   return (
     <Shell id={`historique-${famille}`} form={<>
       <Row2>
-        <SelectField id={`hist-${famille}-produit`} label={T(lang, 'Produit', 'Product', 'Product')} value={k} onChange={(v) => { setK(v as Prod); setLitres(M.volumeType(v as Prod)); }} options={prodOpts(keys, lang)} />
+        <SelectField className="max-sm:col-span-2" id={`hist-${famille}-produit`} label={T(lang, 'Produit', 'Product', 'Product')} value={k} onChange={(v) => { setK(v as Prod); setLitres(M.volumeType(v as Prod)); }} options={prodOpts(keys, lang)} />
         <SelectField id={`hist-${famille}-periode`} label={T(lang, 'Période', 'Periode', 'Period')} value={jours} onChange={setJours} options={[['30', T(lang, '30 jours', '30 dagen', '30 days')], ['90', T(lang, '3 mois', '3 maanden', '3 months')], ['182', T(lang, '6 mois', '6 maanden', '6 months')], ['365', T(lang, '1 an', '1 jaar', '1 year')]].map(([value, label]) => ({ value, label }))} />
       </Row2>
       <NumberField id={`hist-${famille}-litres`} label={T(lang, 'Volume pour chiffrer l’écart', 'Volume om het verschil te berekenen', 'Volume to price the difference')} value={litres} onChange={setLitres} unit="L" max={50000} lang={lang} />
@@ -362,7 +363,7 @@ export function ProduitCalc({ lang = 'fr', refDay, famille = 'diesel', methodHre
     <Shell id={`produit-${famille}`} form={<>
       <StaleNote stale={stale} l={lang} />
       <Row2>
-        {keys.length > 1 ? <SelectField id={`produit-${famille}-choix`} label={T(lang, 'Carburant', 'Brandstof', 'Fuel')} value={k} onChange={(v) => setK(v as Prod)} options={prodOpts(keys, lang)} /> : <div />}
+        {keys.length > 1 ? <SelectField className="max-sm:col-span-2" id={`produit-${famille}-choix`} label={T(lang, 'Carburant', 'Brandstof', 'Fuel')} value={k} onChange={(v) => setK(v as Prod)} options={prodOpts(keys, lang)} /> : <div />}
         <NumberField id={`produit-${famille}-litres`} label={T(lang, 'Litres du plein', 'Liters per tankbeurt', 'Litres per fill-up')} value={litres} onChange={setLitres} unit="L" max={2000} lang={lang} />
       </Row2>
       <Rows rows={[
@@ -396,8 +397,8 @@ export function TableauCalc({ lang = 'fr', refDay, famille = 'carburants', metho
     <Shell id={`tableau-${famille}`} form={<>
       <StaleNote stale={stale} l={lang} />
       <Row2>
-        <SelectField id={`tab-${famille}-a`} label={T(lang, 'Premier carburant', 'Eerste brandstof', 'First fuel')} value={a} onChange={(v) => setA(v as Prod)} options={prodOpts(keys, lang)} />
-        <SelectField id={`tab-${famille}-b`} label={T(lang, 'Second carburant', 'Tweede brandstof', 'Second fuel')} value={b} onChange={(v) => setB(v as Prod)} options={prodOpts(keys, lang)} />
+        <SelectField className="max-sm:col-span-2" id={`tab-${famille}-a`} label={T(lang, 'Premier carburant', 'Eerste brandstof', 'First fuel')} value={a} onChange={(v) => setA(v as Prod)} options={prodOpts(keys, lang)} />
+        <SelectField className="max-sm:col-span-2" id={`tab-${famille}-b`} label={T(lang, 'Second carburant', 'Tweede brandstof', 'Second fuel')} value={b} onChange={(v) => setB(v as Prod)} options={prodOpts(keys, lang)} />
       </Row2>
       <NumberField id={`tab-${famille}-litres`} label={T(lang, 'Litres', 'Liter', 'Litres')} value={litres} onChange={setLitres} unit="L" max={5000} lang={lang} />
     </>} result={<>

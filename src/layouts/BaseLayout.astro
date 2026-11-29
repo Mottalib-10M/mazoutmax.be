@@ -186,5 +186,7 @@ const crumbAside = Astro.slots.has('crumb-aside') ? (await Astro.slots.render('c
       document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.nav-dropdown')) closeAll(); });
     </script>
     <ConsentBanner lang={lang} />
+      {/* Tableau plus large que l'écran : indice écrit « faites glisser » (data-indice-defilement, global.css), recalculé quand <main> change. */}
+    <script is:inline set:html={`(function(){var L=document.documentElement.lang,m=L.indexOf('fr')===0?'Faites glisser pour voir toutes les colonnes →':L.indexOf('nl')===0?'Veeg opzij voor alle kolommen →':'Swipe to see every column →';function v(){document.querySelectorAll('main table').forEach(function(t){var p=t.parentElement,b=/(auto|scroll)/.test(getComputedStyle(p).overflowX)?p:t,h=t.caption||b,d=b.scrollWidth-b.clientWidth>4;if(d)h.setAttribute('data-indice-defilement',m);else h.removeAttribute('data-indice-defilement')})}var r=0;function w(){if(!r){r=1;requestAnimationFrame(function(){r=0;v()})}}addEventListener('load',function(){v();var x=document.querySelector('main');if(x&&window.MutationObserver)new MutationObserver(w).observe(x,{childList:true,subtree:true})});addEventListener('resize',w)})();`} />
   </body>
 </html>
