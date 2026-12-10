@@ -56,7 +56,7 @@ const tableWd = H.table([T('Jour du nouveau tarif', 'Dag van het nieuwe tarief',
         <li>Livraison de mazout : litres × prix maximum du palier. Sous 2 000 litres, le prix « moins de 2 000 L » ; à partir de 2 000 litres, le prix « 2 000 L et plus », pour tout le volume. Exemple vérifié : 1 500 litres = {eur(ex.total)} au tarif du {date(REF_DAY)}.</li>
         <li>TVA contenue : montant × 0,21 ÷ 1,21. Le taux de 21 % est celui que donnent les prix hors TVA et TVA comprise du dernier tarif.</li>
         <li>Seuil de 2 000 litres : volume équivalent = 2 000 × prix du palier supérieur ÷ prix du palier inférieur ({num(exS.equivalent)} litres au tarif du jour) ; au-delà, commander 2 000 litres coûte moins cher.</li>
-        <li>Allocation du Fonds Social Chauffage : litres retenus (au plus {num(P.fonds.litres_max_an)} par année civile) × montant par litre du barème, de 14 à 20 cents selon le prix facturé.</li>
+        <li>Allocation du Fonds Social Chauffage : litres retenus (au plus {num(P.fonds.litres_max_an)} par année civile) × montant par litre du barème, de 14 à 50 cents selon le prix facturé pour les livraisons du 1er décembre 2026 au 28 février 2027 (barème majoré), de 14 à 20 cents en dehors de cette période.</li>
         <li>Budget voiture : kilomètres × consommation aux 100 km ÷ 100 × prix maximum.</li>
       </ul>
       <h2>Les tests qui bloquent la publication</h2>
@@ -92,7 +92,7 @@ const tableWd = H.table([T('Jour du nouveau tarif', 'Dag van het nieuwe tarief',
         <li>Levering van mazout: liters × maximumprijs van de schijf. Onder 2.000 liter de prijs « minder dan 2.000 l »; vanaf 2.000 liter de prijs « vanaf 2.000 l », voor het hele volume. Gecontroleerd voorbeeld: 1.500 liter = {eur(ex.total)} tegen het tarief van {date(REF_DAY)}.</li>
         <li>Inbegrepen btw: bedrag × 0,21 ÷ 1,21. Het tarief van 21 % volgt uit de prijzen zonder en met btw van het laatste tarief.</li>
         <li>Drempel van 2.000 liter: gelijkwaardig volume = 2.000 × prijs van de hogere schijf ÷ prijs van de lagere schijf ({num(exS.equivalent)} liter tegen het tarief van vandaag); daarboven kost 2.000 liter bestellen minder.</li>
-        <li>Toelage van het Sociaal Verwarmingsfonds: weerhouden liters (hoogstens {num(P.fonds.litres_max_an)} per kalenderjaar) × bedrag per liter uit de schaal, van 14 tot 20 cent naargelang de gefactureerde prijs.</li>
+        <li>Toelage van het Sociaal Verwarmingsfonds: weerhouden liters (hoogstens {num(P.fonds.litres_max_an)} per kalenderjaar) × bedrag per liter uit de schaal, van 14 tot 50 cent naargelang de gefactureerde prijs voor leveringen van 1 december 2026 tot 28 februari 2027 (verhoogde schaal), van 14 tot 20 cent buiten die periode.</li>
         <li>Autobudget: kilometers × verbruik per 100 km ÷ 100 × maximumprijs.</li>
       </ul>
       <h2>Tests die de publicatie tegenhouden</h2>
@@ -128,7 +128,7 @@ const tableWd = H.table([T('Jour du nouveau tarif', 'Dag van het nieuwe tarief',
         <li>Heating-oil delivery: litres × the band’s maximum price. Under 2,000 litres, the “under 2,000 L” price; from 2,000 litres, the “2,000 L or more” price, for the whole volume. Checked example: 1,500 litres = {eur(ex.total)} at the tariff of {date(REF_DAY)}.</li>
         <li>VAT included: amount × 0.21 ÷ 1.21. The 21% rate is the one given by the latest tariff’s prices excluding and including VAT.</li>
         <li>2,000-litre threshold: equivalent volume = 2,000 × upper-band price ÷ lower-band price ({num(exS.equivalent)} litres at today’s tariff); above it, ordering 2,000 litres costs less.</li>
-        <li>Social Heating Fund allowance: litres taken into account (at most {num(P.fonds.litres_max_an)} per calendar year) × the scale’s amount per litre, from 14 to 20 cents depending on the invoiced price.</li>
+        <li>Social Heating Fund allowance: litres taken into account (at most {num(P.fonds.litres_max_an)} per calendar year) × the scale’s amount per litre, from 14 to 50 cents depending on the invoiced price for deliveries from 1 December 2026 to 28 February 2027 (increased scale), from 14 to 20 cents outside that period.</li>
         <li>Car budget: kilometres × consumption per 100 km ÷ 100 × maximum price.</li>
       </ul>
       <h2>Tests that block publication</h2>

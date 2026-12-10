@@ -72,7 +72,7 @@ const body = (h: Helpers) => {
   const tabBudget = h.table([T('Litres par an', 'Liter per jaar', 'Litres a year'), T('Au prix du jour', 'Tegen de prijs van vandaag', 'At today’s price'), ...ys.slice(-2, -1).map(([y]) => T(`Au prix moyen ${y}`, `Tegen gemiddelde ${y}`, `At the ${y} average`))],
     vols.map((v) => { const k: Prod = v >= 2000 ? 'mazout_ge2000' : 'mazout_lt2000'; const yk = M.yearly(k).slice(-2, -1)[0]; return [h.num(v), h.eur(M.budgetChauffage(v, p(k)).total), ...(yk ? [h.eur(M.budgetChauffage(v, yk[1]).total)] : [])]; }),
     T('Coût annuel au prix maximum du palier correspondant au volume.', 'Jaarkost tegen de maximumprijs van de schijf die bij het volume hoort.', 'Yearly cost at the maximum price of the band matching the volume.'), ['r', 'r', 'r']);
-  const al = M.allocation(p('mazout_lt2000'), 1000);
+  const al = M.allocation(p('mazout_lt2000'), 1000, 0, h.today);
   const ya = ys.at(-2), yb = ys.at(-1);
 
   return `

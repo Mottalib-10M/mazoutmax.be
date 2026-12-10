@@ -1,7 +1,7 @@
 {
- "_lisezmoi": "Paramètres fixes du site (RECETTE §4). Les prix maximums ne sont PAS ici : ils viennent chaque jour de be.STAT dans src/data/tarif.json (scripts/update-data.mjs). Ici : barème du Fonds Social Chauffage lu le 2026-10-21 sur fondschauffage.be (pages « Quel est le montant », « Qui peut en bénéficier », « Comment demander »), seuil de 2 000 litres du tarif officiel, taux de TVA déduit de la vue be.STAT « dernier changement » (prix hors TVA et TVA comprise), et mécanisme du contrat-programme tel que décrit par la proposition de loi DOC 56 1452/001 de la Chambre (30 mars 2026).",
+ "_lisezmoi": "Paramètres fixes du site (RECETTE §4). Les prix maximums ne sont PAS ici : ils viennent chaque jour de be.STAT dans src/data/tarif.json (scripts/update-data.mjs). Ici : barème du Fonds Social Chauffage lu le 2026-10-21 puis relu le 2026-12-10 sur fondschauffage.be (barème de base : livraisons du 1er janvier au 30 novembre 2026 ; barème majoré : livraisons du 1er décembre 2026 au 28 février 2027 inclus ; échéances dans echeances.json) (pages « Quel est le montant », « Qui peut en bénéficier », « Comment demander »), seuil de 2 000 litres du tarif officiel, taux de TVA déduit de la vue be.STAT « dernier changement » (prix hors TVA et TVA comprise), et mécanisme du contrat-programme tel que décrit par la proposition de loi DOC 56 1452/001 de la Chambre (30 mars 2026).",
  "year": 2026,
- "retrieved_at": "2026-10-21",
+ "retrieved_at": "2026-12-10",
  "valid_from": "2026-09-01",
  "valid_to": "2026-12-31",
  "seuil_litres": 2000,
@@ -22,7 +22,32 @@
    { "jusqua": 1.45, "cents": 18 },
    { "jusqua": 1.475, "cents": 19 },
    { "jusqua": null, "cents": 20 }
-  ]
+  ],
+  "bareme_majore": {
+   "du": "2026-12-01",
+   "au": "2027-02-28",
+   "tranches": [
+    { "jusqua": 1.35, "cents": 14 },
+    { "jusqua": 1.375, "cents": 15 },
+    { "jusqua": 1.4, "cents": 16 },
+    { "jusqua": 1.425, "cents": 17 },
+    { "jusqua": 1.45, "cents": 18 },
+    { "jusqua": 1.475, "cents": 19 },
+    { "jusqua": 1.5, "cents": 20 },
+    { "jusqua": 1.525, "cents": 22.5 },
+    { "jusqua": 1.55, "cents": 25 },
+    { "jusqua": 1.575, "cents": 27.5 },
+    { "jusqua": 1.6, "cents": 30 },
+    { "jusqua": 1.625, "cents": 32.5 },
+    { "jusqua": 1.65, "cents": 35 },
+    { "jusqua": 1.675, "cents": 37.5 },
+    { "jusqua": 1.7, "cents": 40 },
+    { "jusqua": 1.725, "cents": 42.5 },
+    { "jusqua": 1.75, "cents": 45 },
+    { "jusqua": 1.775, "cents": 47.5 },
+    { "jusqua": null, "cents": 50 }
+   ]
+  }
  },
  "contrat": {
   "annexe_date": "2006-10-09",

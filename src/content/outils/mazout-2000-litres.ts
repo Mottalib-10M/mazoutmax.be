@@ -14,7 +14,7 @@ const prix = (h: Helpers) => {
 const ecartTxt = (h: Helpers, d: number) => (Math.round(d) === 0 ? h.eur(0) : `${d > 0 ? '+' : '−'}${h.eur(Math.abs(d))}`);
 const lignes = (h: Helpers, pLt: number, pGe: number) => VOLUMES.map((v) => {
   const c = h.M.livraison(v, pLt, pGe);
-  return [`${h.num(v)} L`, c.palier === 'ge2000' ? h.T('≥ 2 000 L', '≥ 2.000 l', '≥ 2,000 L') : h.T('&lt; 2 000 L', '&lt; 2.000 l', '&lt; 2,000 L'), h.l3(c.prix), h.eur(c.total), ecartTxt(h, h.M.livraison(h.P.seuil_litres, pLt, pGe).total - c.total)];
+  return [`${h.num(v)} L`, c.palier === 'ge2000' ? h.T('≥ 2 000 L', '≥ 2.000 l', '≥ 2,000 L') : h.T('< 2 000 L', '< 2.000 l', '< 2,000 L'), h.l3(c.prix), h.eur(c.total), ecartTxt(h, h.M.livraison(h.P.seuil_litres, pLt, pGe).total - c.total)];
 });
 
 export default defineGuide({

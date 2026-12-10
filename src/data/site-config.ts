@@ -13,6 +13,12 @@ export const SITE_FOUNDED = '2026';
 import TARIF_JSON from './tarif.json';
 /** Date du dernier relevé du tarif officiel (scripts/update-data.mjs) : elle bouge avec les données. */
 export const LAST_UPDATED: string = TARIF_JSON.fetched_at.slice(0, 10);
+import DATE_MAJ from './date-maj.json';
+/** Date du dernier vrai changement du texte, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2) :
+ *  pages fixes (à propos, contact, charte, légal, widget), dont le contenu ne suit pas le tarif. */
+export const DATE_CONTENU: string = DATE_MAJ.date;
+/** Mise en ligne du site : datePublished du balisage (une date de publication ne bouge pas). */
+export const DATE_PUBLICATION = '2026-10-24';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"fr": "Éditeur de calculateurs sur le prix maximum officiel du mazout et des carburants en Belgique", "nl": "Uitgever van rekenhulpen over de officiële maximumprijs van mazout en brandstoffen in België", "en": "Publisher of calculators on Belgium's official maximum price for heating oil and road fuels"};
 export const AUTHOR_DESC: Record<string, string> = {"fr": "Radif Partners relit chaque jour le tarif officiel des produits pétroliers diffusé par Statbel sur be.STAT, puis le transforme en coût de livraison de citerne, en budget de chauffage et en prix du plein, sans demander d'adresse ni de numéro de téléphone.", "nl": "Radif Partners leest elke dag het officiële tarief van de aardolieproducten dat Statbel op be.STAT verspreidt, en rekent het om naar de kost van een tanklevering, een stookbudget en de prijs van een volle tank, zonder om een adres of telefoonnummer te vragen.", "en": "Radif Partners reads the official Belgian petroleum tariff released by Statbel on be.STAT every day and turns it into the cost of a tank delivery, a heating budget and the price of a full tank, without asking for an address or a phone number."};

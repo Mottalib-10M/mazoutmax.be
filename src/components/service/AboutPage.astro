@@ -1,7 +1,7 @@
 ---
 /** À propos (page de confiance, RECETTE §8) : qui publie, pourquoi, d'où viennent les chiffres. */
 import PageLayout from '../../layouts/PageLayout.astro';
-import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE, DATE_CONTENU } from '../../data/site-config';
 import { route, type Locale } from '../../i18n/routes';
 import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
 import { helpers } from '../../lib/helpers';
@@ -16,7 +16,7 @@ const description = T(
   'Who publishes MazoutMax, why an independent site on Belgium’s maximum heating oil and fuel prices, where the figures come from and how to report an error.');
 const mail = `mailto:${CONTACT_EMAIL}`;
 ---
-<PageLayout title={title} description={description} lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: T('Accueil', 'Home', 'Home'), path: route('home', lang) }, { name: crumb, path: route('about', lang) }])]} breadcrumbs={[{ label: crumb }]}>
+<PageLayout updated={DATE_CONTENU} title={title} description={description} lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang, date: DATE_CONTENU }), breadcrumbSchema([{ name: T('Accueil', 'Home', 'Home'), path: route('home', lang) }, { name: crumb, path: route('about', lang) }])]} breadcrumbs={[{ label: crumb }]}>
   <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{T('À propos de MazoutMax', 'Over MazoutMax', 'About MazoutMax')}</h1></header>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>

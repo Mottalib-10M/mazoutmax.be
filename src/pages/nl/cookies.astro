@@ -1,6 +1,6 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, DATE_CONTENU, SITE_NAMES } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 const lang = 'nl';
 const title = `Cookies – ${SITE_NAMES[lang]}`;
@@ -29,6 +29,6 @@ const description = GA4_ID ? 'Cookies voor bezoekersmeting van Google Analytics 
     {CLARITY_ID && (<><h2>Microsoft Clarity, zonder cookies</h2><p>De stabiliteit van de pagina’s wordt gemeten met Microsoft Clarity in de modus zonder cookies: Clarity plaatst geen cookies, elke paginaweergave krijgt een eenmalige code en de inhoud en uw invoer worden afgeschermd. Wie <code>clarity.ms</code> blokkeert, stopt de meting.</p></>)}
     <h2>Wat u invult</h2>
     <p>De berekeningen gebeuren in uw browser: wat u invult gaat naar geen enkele server en is weg zodra u de pagina sluit.</p>
-    <p>Vragen: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Laatst bijgewerkt: {LAST_UPDATED}.</p>
+    <p>Vragen: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Laatst bijgewerkt: {DATE_CONTENU}.</p>
   </div>
 </PageLayout>

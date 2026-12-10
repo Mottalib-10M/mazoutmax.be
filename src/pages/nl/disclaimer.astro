@@ -1,7 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import LegalIdentity from '../../components/LegalIdentity.astro';
-import { AUTHOR_NAME, CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { AUTHOR_NAME, CLARITY_ID, CONTACT_EMAIL, GA4_ID, DATE_CONTENU, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 const lang = 'nl';
 const title = `Disclaimer en colofon – ${SITE_NAMES[lang]}`;
@@ -32,6 +32,6 @@ const description = 'Uitgever, verantwoordelijke voor de inhoud, host, geen advi
     <h2>Melden van onrechtmatige inhoud</h2>
     <p>Meld onrechtmatige inhoud aan <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, met het adres van de pagina en de reden.</p>
     <h2>Toepasselijk recht</h2>
-    <p>Frans recht. Bij gebreke van een minnelijke regeling zijn de rechters van {LEGAL.jurisdiction} bevoegd. Laatst bijgewerkt: {LAST_UPDATED}.</p>
+    <p>Frans recht. Bij gebreke van een minnelijke regeling zijn de rechters van {LEGAL.jurisdiction} bevoegd. Laatst bijgewerkt: {DATE_CONTENU}.</p>
   </div>
 </PageLayout>

@@ -1,7 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import LegalIdentity from '../LegalIdentity.astro';
-import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { AUTHOR_NAME, CONTACT_EMAIL, DATE_CONTENU, SITE_NAMES } from '../../data/site-config';
 import { route, type Locale } from '../../i18n/routes';
 import { contactPageSchema } from '../../lib/seo';
 import { helpers } from '../../lib/helpers';
@@ -14,7 +14,7 @@ const description = T(
   'Write to the publisher of MazoutMax: report a price that does not match Statbel’s official tariff, ask about the method, or embed the price table on your own site.');
 const mail = `mailto:${CONTACT_EMAIL}`;
 ---
-<PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Contact', description, path: route('contact', lang), lang })]} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+<PageLayout updated={DATE_CONTENU} title={`Contact – ${SITE_NAMES[lang]}`} description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Contact', description, path: route('contact', lang), lang })]} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
   <div class="prose prose-slate max-w-none">
     <h1>Contact</h1>
     {lang === 'fr' && <>
@@ -39,6 +39,6 @@ const mail = `mailto:${CONTACT_EMAIL}`;
       <h2>Publisher</h2>
     </>}
     <LegalIdentity lang={lang} />
-    <p>{T(`${AUTHOR_NAME} répond du contenu de MazoutMax ; l’identité complète figure dans les`, `${AUTHOR_NAME} is verantwoordelijk voor de inhoud van MazoutMax; de volledige gegevens staan in de`, `${AUTHOR_NAME} is responsible for the content of MazoutMax; full details are in the`)} <a href={route('terms', lang)}>{T('mentions légales', 'disclaimer', 'legal notice')}</a>. {T('Page revue le', 'Pagina nagekeken op', 'Page reviewed on')} {H.date(LAST_UPDATED)}.</p>
+    <p>{T(`${AUTHOR_NAME} répond du contenu de MazoutMax ; l’identité complète figure dans les`, `${AUTHOR_NAME} is verantwoordelijk voor de inhoud van MazoutMax; de volledige gegevens staan in de`, `${AUTHOR_NAME} is responsible for the content of MazoutMax; full details are in the`)} <a href={route('terms', lang)}>{T('mentions légales', 'disclaimer', 'legal notice')}</a>. {T('Page revue le', 'Pagina nagekeken op', 'Page reviewed on')} {H.date(DATE_CONTENU)}.</p>
   </div>
 </PageLayout>

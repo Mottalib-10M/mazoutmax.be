@@ -7,8 +7,10 @@ import { t } from '../i18n/ui';
 import { route, type Locale } from '../i18n/routes';
 import type { FAQItem } from '../lib/seo';
 interface BreadcrumbItem { label: string; href?: string }
-interface Props { title: string; description: string; lang: Locale; canonical?: string; ogImage?: string; noindex?: boolean; jsonLd?: string[]; related?: Array<{ href: string; name: string; description: string }>; faqs?: FAQItem[]; sources?: Array<{ name: string; url: string }>; breadcrumbs?: BreadcrumbItem[]; showAuthor?: boolean; dateEnHaut?: boolean }
-const { title, description, lang, canonical, ogImage, noindex = false, jsonLd = [], related = [], faqs = [], sources = [], breadcrumbs = [], showAuthor = true, dateEnHaut = false } = Astro.props;
+interface Props { title: string; description: string; lang: Locale; canonical?: string; ogImage?: string; noindex?: boolean; jsonLd?: string[]; related?: Array<{ href: string; name: string; description: string }>; faqs?: FAQItem[]; sources?: Array<{ name: string; url: string }>; breadcrumbs?: BreadcrumbItem[]; showAuthor?: boolean; dateEnHaut?: boolean; updated?: string }
+const { title, description, lang, canonical, ogImage, noindex = false, jsonLd = [], related = [], faqs = [], sources = [], breadcrumbs = [], showAuthor = true, dateEnHaut = false, updated = LAST_UPDATED } = Astro.props;
+/* updated : date « mis à jour le » de CETTE page. Par défaut le relevé du tarif (pages de prix) ; les pages
+   fixes passent DATE_CONTENU, la page allocation la date de relecture du barème (MASTERFACTORY IV.8.2). */
 const ui = t(lang);
 ---
 <BaseLayout title={title} description={description} lang={lang} canonical={canonical} ogImage={ogImage} noindex={noindex} jsonLd={jsonLd} breadcrumbs={breadcrumbs}>
@@ -16,7 +18,7 @@ const ui = t(lang);
        simulateur ou un accueil elle repoussait le titre sans rien apprendre ; elle reste en
        bas de page et dans dateModified (RECETTE §8.4). À droite, sur la ligne fine du fil
        d'Ariane : seule sur sa ligne, elle laissait ≈ 100 px de blanc (§10.3, check-layout 13). */}
-  {dateEnHaut && <p slot="crumb-aside" data-chrome class="ml-auto text-sm text-navy-500">{ui.updatedOn} <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, __LT[lang])}</time></p>}
+  {dateEnHaut && <p slot="crumb-aside" data-chrome class="ml-auto text-sm text-navy-500">{ui.updatedOn} <time datetime={updated}>{displayDate(updated, __LT[lang])}</time></p>}
   <div class="mx-auto max-w-6xl px-4 pb-8 pt-4">
     <slot />
     {faqs.length > 0 && (<section class="mt-12" id="faq"><h2 class="mb-6 text-2xl font-bold text-navy-900">{ui.faqTitle}</h2><div class="space-y-3">
@@ -26,7 +28,7 @@ const ui = t(lang);
       {related.map((r) => (<a href={r.href} class="rounded-lg border border-navy-200 p-4 transition-colors hover:border-accent-300 hover:bg-accent-50"><h3 class="font-semibold text-navy-900">{r.name}</h3><p class="mt-1 text-sm text-navy-500">{r.description}</p></a>))}
     </div></section>)}
     {sources.length > 0 && (<section class="mt-12" data-chrome><h2 class="mb-4 text-lg font-semibold text-navy-900">{ui.sourcesTitle}</h2><ul class="list-disc pl-5 text-sm text-navy-600">{sources.map((s) => <li><a href={s.url} target="_blank" rel="nofollow noopener noreferrer" class="hover:text-accent-600">{s.name}</a></li>)}</ul></section>)}
-    {showAuthor && (<div data-chrome data-author={AUTHOR_NAME} class="mt-10 flex items-center gap-4 rounded-lg border border-navy-200 bg-navy-50 px-5 py-4"><div class="text-sm"><p class="font-semibold text-navy-900">{ui.writtenBy} <a rel="author" href={route('about', lang)} class="text-accent-600 hover:underline">{AUTHOR_NAME}</a></p><p class="text-navy-500">{AUTHOR_ROLE[lang]}</p><p class="mt-1 text-navy-500">{ui.updatedOn} <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, __LT[lang])}</time> · <a href={route('editorial', lang)} class="text-accent-600 hover:underline">{ui.editorialPolicy}</a> · <a href={route('contact', lang)} class="text-accent-600 hover:underline">{ui.contactLabel}</a></p></div></div>)}
+    {showAuthor && (<div data-chrome data-author={AUTHOR_NAME} class="mt-10 flex items-center gap-4 rounded-lg border border-navy-200 bg-navy-50 px-5 py-4"><div class="text-sm"><p class="font-semibold text-navy-900">{ui.writtenBy} <a rel="author" href={route('about', lang)} class="text-accent-600 hover:underline">{AUTHOR_NAME}</a></p><p class="text-navy-500">{AUTHOR_ROLE[lang]}</p><p class="mt-1 text-navy-500">{ui.updatedOn} <time datetime={updated}>{displayDate(updated, __LT[lang])}</time> · <a href={route('editorial', lang)} class="text-accent-600 hover:underline">{ui.editorialPolicy}</a> · <a href={route('contact', lang)} class="text-accent-600 hover:underline">{ui.contactLabel}</a></p></div></div>)}
     <p data-chrome class="mt-4 text-sm text-navy-500">{ui.asOf} {YEAR}, {ui.lastUpdated} <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, __LT[lang])}</time></p>
   </div>
 </BaseLayout>

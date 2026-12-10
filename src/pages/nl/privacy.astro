@@ -1,7 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import LegalIdentity from '../../components/LegalIdentity.astro';
-import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, DATE_CONTENU, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 const lang = 'nl';
 const title = `Privacyverklaring – ${SITE_NAMES[lang]}`;
@@ -48,6 +48,6 @@ const description = GA4_ID ? 'Bezoekersmeting met Google Analytics en cookies, z
     <p>U kunt een klacht indienen bij de toezichthouder: {LEGAL.supervisoryAuthority} (<a href={LEGAL.supervisoryAuthorityUrl} rel="nofollow noopener" target="_blank">{LEGAL.supervisoryAuthorityUrl}</a>). In België kunt u ook terecht bij de Gegevensbeschermingsautoriteit (GBA).</p>
     <h2>7. Geen geautomatiseerde besluiten</h2>
     <p>Een rekenresultaat is een schatting die op uw verzoek, met uw invoer, in uw browser wordt gemaakt. Het heeft geen rechtsgevolg en is geen geautomatiseerd besluit in de zin van artikel 22 AVG. Er vindt geen profilering plaats.</p>
-    <p>Zie ook de pagina <a href={route('cookies', lang)}>cookies</a>. Laatst bijgewerkt: {LAST_UPDATED}.</p>
+    <p>Zie ook de pagina <a href={route('cookies', lang)}>cookies</a>. Laatst bijgewerkt: {DATE_CONTENU}.</p>
   </div>
 </PageLayout>

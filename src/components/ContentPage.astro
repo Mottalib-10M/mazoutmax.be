@@ -27,8 +27,10 @@ const H = helpers(lang);
 const parts = x.body(H).split(/<!--(mini:[A-Za-z0-9_]+|tarif:[A-Za-z0-9_]+)-->/);
 const resume = x.resume(H);
 const faqs = x.faqs(H);
-const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }])];
-if (page.tool) jsonLd.push(webApplicationSchema({ name: x.h1, description: x.description, path, lang }));
+/** Date « mis à jour le » : relevé du tarif, sauf page allocation (texte tiré du barème du Fonds, relu à P.retrieved_at). */
+const date = page.id === 'allocation-chauffage' ? P.retrieved_at : undefined;
+const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang, date }), webPageSchema({ name: x.h1, description: x.description, path, lang, date }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }])];
+if (page.tool) jsonLd.push(webApplicationSchema({ name: x.h1, description: x.description, path, lang, date }));
 if (faqs.length) jsonLd.push(faqSchema(faqs, lang));
 const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)?.[lang].card ?? '' }));
 const sources = page.sources.map((k) => ({ name: P.sources[k].label[lang], url: sourceUrl(k, lang) }));
@@ -39,7 +41,7 @@ const arg = page.toolArg;
 const cible = page.miniHref ?? OUTIL[page.group];
 const miniHref = ROUTES.some((r) => r.id === cible) ? route(cible, lang) : undefined;
 ---
-<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
+<PageLayout updated={date} title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
   <article>
     <header class="mb-4">
       <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>

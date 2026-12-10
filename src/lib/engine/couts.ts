@@ -48,9 +48,14 @@ export function budgetVoiture(kmAn: number, conso100: number, prix: number) {
 /** Écart entre deux prix au litre sur un volume (deux produits, ou prix payé et prix maximum). */
 export const ecart = (litres: number, a: number, b: number) => r2(Math.max(0, litres) * (a - b));
 
-/** Allocation de volume du Fonds Social Chauffage (barème en vigueur, plafond de litres par année civile). */
-export function allocation(prixFacture: number, litres: number, dejaAides = 0) {
-  const ligne = P.fonds.bareme.find((b) => b.jusqua == null || prixFacture < b.jusqua)!;
+/** Le barème majoré vaut-il pour une livraison à cette date (AAAA-MM-JJ) ? */
+export const majoree = (jour: string) => jour >= P.fonds.bareme_majore.du && jour <= P.fonds.bareme_majore.au;
+/** Barème qui s'applique à une livraison à cette date : majoré du 1er décembre 2026 au 28 février 2027, sinon de base. */
+export const baremeDu = (jour: string) => (majoree(jour) ? P.fonds.bareme_majore.tranches : P.fonds.bareme);
+
+/** Allocation de volume du Fonds Social Chauffage (barème de la date de livraison, plafond de litres par année civile). */
+export function allocation(prixFacture: number, litres: number, dejaAides: number, jour: string) {
+  const ligne = baremeDu(jour).find((b) => b.jusqua == null || prixFacture < b.jusqua)!;
   const restant = Math.max(0, P.fonds.litres_max_an - Math.max(0, dejaAides));
   const retenus = Math.min(Math.max(0, litres), restant);
   return { cents: ligne.cents, litresRetenus: retenus, montant: r2((retenus * ligne.cents) / 100), plafondAtteint: litres > restant };

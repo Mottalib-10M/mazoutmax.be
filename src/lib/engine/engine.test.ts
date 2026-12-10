@@ -81,15 +81,33 @@ describe('coûts', () => {
     const v = M.budgetVoiture(15000, 6, 2.444);
     expect(v.litres).toBe(900); expect(v.total).toBe(2199.6); expect(v.mois).toBe(183.3);
   });
-  it('Fonds Social Chauffage : barème de 14 à 20 cents et plafond de 1 500 litres', () => {
-    expect(M.allocation(1.20, 1000)).toMatchObject({ cents: 14, montant: 140 });
-    expect(M.allocation(1.35, 1000).cents).toBe(15);
-    expect(M.allocation(1.3749, 1000).cents).toBe(15);
-    expect(M.allocation(1.375, 1000).cents).toBe(16);
-    expect(M.allocation(1.45, 1000).cents).toBe(19);
-    expect(M.allocation(1.475, 1000).cents).toBe(20);
-    expect(M.allocation(1.90, 2000)).toMatchObject({ cents: 20, litresRetenus: 1500, montant: 300, plafondAtteint: true });
-    expect(M.allocation(1.60, 1000, 1000)).toMatchObject({ litresRetenus: 500, montant: 100 });
+  it('Fonds Social Chauffage : barème de base de 14 à 20 cents et plafond de 1 500 litres (livraisons jusqu’au 30 novembre 2026)', () => {
+    const j = '2026-11-30';
+    expect(M.allocation(1.20, 1000, 0, j)).toMatchObject({ cents: 14, montant: 140 });
+    expect(M.allocation(1.35, 1000, 0, j).cents).toBe(15);
+    expect(M.allocation(1.3749, 1000, 0, j).cents).toBe(15);
+    expect(M.allocation(1.375, 1000, 0, j).cents).toBe(16);
+    expect(M.allocation(1.45, 1000, 0, j).cents).toBe(19);
+    expect(M.allocation(1.475, 1000, 0, j).cents).toBe(20);
+    expect(M.allocation(1.90, 2000, 0, j)).toMatchObject({ cents: 20, litresRetenus: 1500, montant: 300, plafondAtteint: true });
+    expect(M.allocation(1.60, 1000, 1000, j)).toMatchObject({ litresRetenus: 500, montant: 100 });
+  });
+  it('Fonds Social Chauffage : barème majoré de 14 à 50 cents du 1er décembre 2026 au 28 février 2027', () => {
+    expect(M.majoree('2026-11-30')).toBe(false);
+    expect(M.majoree('2026-12-01')).toBe(true);
+    expect(M.majoree('2027-02-28')).toBe(true);
+    expect(M.majoree('2027-03-01')).toBe(false);
+    const j = '2026-12-10';
+    expect(M.allocation(1.20, 1000, 0, j)).toMatchObject({ cents: 14, montant: 140 });
+    expect(M.allocation(1.4999, 1000, 0, j).cents).toBe(20);
+    expect(M.allocation(1.50, 1000, 0, j)).toMatchObject({ cents: 22.5, montant: 225 });
+    expect(M.allocation(1.60, 1000, 0, j)).toMatchObject({ cents: 32.5, montant: 325 });
+    expect(M.allocation(1.7749, 1000, 0, j).cents).toBe(47.5);
+    expect(M.allocation(1.775, 1500, 0, j)).toMatchObject({ cents: 50, montant: 750 });
+    expect(M.allocation(1.80, 1500, 0, j)).toMatchObject({ cents: 50, litresRetenus: 1500, montant: 750 });
+    expect(M.baremeDu(j)).toHaveLength(19);
+  });
+  it('Fonds Social Chauffage : plafond de revenus', () => {
     expect(M.plafondRevenus(0)).toBe(25817.27);
     expect(M.plafondRevenus(2)).toBe(35371.99);
   });

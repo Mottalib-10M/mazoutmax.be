@@ -18,6 +18,8 @@ type Prod = M.Prod;
 const l3 = (x: number, l: L) => formatMoney(x, 3, l);
 const pL = (x: number, l: L) => `${l3(x, l)}/L`;
 const n0 = (x: number, l: L) => formatNumber(x, 0, l);
+/** Cents du barème du Fonds : une décimale seulement quand il y en a (22,5). */
+const nc = (x: number, l: L) => formatNumber(x, Number.isInteger(x) ? 0 : 1, l);
 const pc = (x: number, l: L, d = 0) => formatPercent(x, d, l);
 const dt = (iso: string, l: L) => displayDate(iso, LANG_TAGS[l]);
 const wdName = (iso: string, l: L) => M.nomJour(M.weekday(iso), l);
@@ -296,8 +298,9 @@ export function BudgetChauffageCalc({ lang = 'fr', refDay, methodHref }: { lang?
   const rows: Array<[string, string]> = [
     [T(lang, `Au prix le plus bas sur un an (${dt(r.min[0], lang)})`, `Tegen de laagste prijs over een jaar (${dt(r.min[0], lang)})`, `At the lowest price over a year (${dt(r.min[0], lang)})`), eur(M.budgetChauffage(litres, r.min[1]).total, lang)],
     [T(lang, `Au prix le plus haut sur un an (${dt(r.max[0], lang)})`, `Tegen de hoogste prijs over een jaar (${dt(r.max[0], lang)})`, `At the highest price over a year (${dt(r.max[0], lang)})`), eur(M.budgetChauffage(litres, r.max[1]).total, lang)],
-    ...ans.slice(-3).map(([y, p]) => [T(lang, `Au prix moyen de ${y}`, `Tegen de gemiddelde prijs van ${y}`, `At the ${y} average price`), eur(M.budgetChauffage(litres, p).total, lang)] as [string, string]),
   ];
+  // Moyennes annuelles sous les champs : la colonne de saisie ne laisse plus de grand vide à côté du résultat.
+  const moyennes = ans.slice(-3).map(([y, p]) => [T(lang, `Au prix moyen de ${y}`, `Tegen de gemiddelde prijs van ${y}`, `At the ${y} average price`), eur(M.budgetChauffage(litres, p).total, lang)] as [string, string]);
   if (paye > 0) rows.push([T(lang, 'Au prix que vous avez payé', 'Tegen de prijs die u betaalde', 'At the price you paid'), eur(M.budgetChauffage(litres, paye).total, lang)]);
   return (
     <Shell id="budget-chauffage" form={<>
@@ -306,6 +309,7 @@ export function BudgetChauffageCalc({ lang = 'fr', refDay, methodHref }: { lang?
         <NumberField id="budget-litres" label={T(lang, 'Litres brûlés par an', 'Liters verbruikt per jaar', 'Litres burnt a year')} value={litres} onChange={setLitres} unit="L" max={20000} help={T(lang, 'Vos factures d’une année complète', 'Uw facturen van een volledig jaar', 'Your invoices for a full year')} lang={lang} />
         <NumberField id="budget-paye" label={T(lang, 'Prix payé à la dernière livraison (facultatif)', 'Prijs bij de laatste levering (optioneel)', 'Price paid at the last delivery (optional)')} value={paye} onChange={setPaye} unit="€/L" max={5} decimals={3} lang={lang} />
       </Row2>
+      <Rows rows={moyennes} />
     </>} result={<>
       <Head label={T(lang, `Budget annuel au prix maximum du ${dt(ref, lang)}`, `Jaarbudget tegen de maximumprijs van ${dt(ref, lang)}`, `Yearly budget at the maximum price of ${dt(ref, lang)}`)} value={eur(b.total, lang)} sub={T(lang, `soit ${eur(b.mois, lang)} par mois, à ${pL(now, lang)}`, `of ${eur(b.mois, lang)} per maand, tegen ${pL(now, lang)}`, `i.e. ${eur(b.mois, lang)} a month, at ${pL(now, lang)}`)} />
       <Rows rows={rows} />
@@ -323,7 +327,7 @@ export function AllocationCalc({ lang = 'fr', refDay, methodHref }: { lang?: L; 
   const [litres, setLitres] = useState(1000);
   const [deja, setDeja] = useState(0);
   const [charges, setCharges] = useState(0);
-  const a = M.allocation(prix, litres, deja);
+  const a = M.allocation(prix, litres, deja, ref);
   const F = P.fonds;
   return (
     <Shell id="allocation" form={<>
@@ -335,14 +339,16 @@ export function AllocationCalc({ lang = 'fr', refDay, methodHref }: { lang?: L; 
         <NumberField id="alloc-deja" label={T(lang, 'Litres déjà aidés cette année', 'Liters dit jaar al gesteund', 'Litres already covered this year')} value={deja} onChange={setDeja} unit="L" max={F.litres_max_an} lang={lang} />
         <NumberField id="alloc-charges" label={T(lang, 'Personnes à charge', 'Personen ten laste', 'Dependants')} value={charges} onChange={setCharges} max={15} lang={lang} />
       </Row2>
-    </>} result={<>
-      <Head label={T(lang, 'Allocation possible pour cette livraison', 'Mogelijke toelage voor deze levering', 'Possible allowance for this delivery')} value={eur(a.montant, lang, 2)} sub={T(lang, `${n0(a.cents, lang)} cents par litre sur ${n0(a.litresRetenus, lang)} litres`, `${n0(a.cents, lang)} cent per liter op ${n0(a.litresRetenus, lang)} liter`, `${n0(a.cents, lang)} cents a litre on ${n0(a.litresRetenus, lang)} litres`)} />
+      {/* Plafonds et délai sous les champs : la colonne de saisie ne laisse plus de grand vide à côté du résultat. */}
       <Rows rows={[
         [T(lang, 'Plafond annuel du Fonds', 'Jaarplafond van het Fonds', 'Fund’s yearly cap'), `${n0(F.litres_max_an, lang)} L`],
         [T(lang, 'Revenus annuels bruts imposables à ne pas dépasser (catégorie 2)', 'Bruto belastbaar jaarinkomen dat niet overschreden mag worden (categorie 2)', 'Gross taxable yearly income not to exceed (category 2)'), eur(M.plafondRevenus(charges), lang, 2)],
         [T(lang, 'Délai pour la demande au CPAS', 'Termijn voor de aanvraag bij het OCMW', 'Deadline to apply at the CPAS/OCMW'), T(lang, `${n0(F.delai_jours, lang)} jours après la livraison`, `${n0(F.delai_jours, lang)} dagen na de levering`, `${n0(F.delai_jours, lang)} days after delivery`)],
       ]} />
+    </>} result={<>
+      <Head label={T(lang, 'Allocation possible pour cette livraison', 'Mogelijke toelage voor deze levering', 'Possible allowance for this delivery')} value={eur(a.montant, lang, 2)} sub={T(lang, `${nc(a.cents, lang)} cents par litre sur ${n0(a.litresRetenus, lang)} litres`, `${nc(a.cents, lang)} cent per liter op ${n0(a.litresRetenus, lang)} liter`, `${nc(a.cents, lang)} cents a litre on ${n0(a.litresRetenus, lang)} litres`)} />
       {a.plafondAtteint && <Note>{T(lang, `Le plafond de ${n0(F.litres_max_an, lang)} litres par année civile limite l’allocation.`, `Het plafond van ${n0(F.litres_max_an, lang)} liter per kalenderjaar beperkt de toelage.`, `The ${n0(F.litres_max_an, lang)}-litre cap per calendar year limits the allowance.`)}</Note>}
+      {M.majoree(ref) && <Note>{T(lang, `Barème majoré du Fonds pour les livraisons du ${dt(F.bareme_majore.du, lang)} au ${dt(F.bareme_majore.au, lang)} : jusqu’à ${nc(M.baremeDu(ref).at(-1)!.cents, lang)} cents par litre. Une livraison antérieure suit le barème de base, ${nc(F.bareme.at(-1)!.cents, lang)} cents au plus.`, `Verhoogde schaal van het Fonds voor leveringen van ${dt(F.bareme_majore.du, lang)} tot ${dt(F.bareme_majore.au, lang)}: tot ${nc(M.baremeDu(ref).at(-1)!.cents, lang)} cent per liter. Een eerdere levering volgt de basisschaal, hoogstens ${nc(F.bareme.at(-1)!.cents, lang)} cent.`, `The Fund’s increased scale for deliveries from ${dt(F.bareme_majore.du, lang)} to ${dt(F.bareme_majore.au, lang)}: up to ${nc(M.baremeDu(ref).at(-1)!.cents, lang)} cents a litre. An earlier delivery follows the basic scale, ${nc(F.bareme.at(-1)!.cents, lang)} cents at most.`)}</Note>}
       <Note>{T(lang, 'Calcul indicatif : seul le CPAS décide de l’octroi, après examen de votre situation.', 'Indicatieve berekening: alleen het OCMW beslist over de toekenning, na onderzoek van uw situatie.', 'Indicative calculation: only the CPAS/OCMW decides, after reviewing your situation.')}</Note>
       <MethodLink href={methodHref} lang={lang} />
     </>} />

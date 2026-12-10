@@ -1,6 +1,6 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { AUTHOR_NAME, CONTACT_EMAIL, DATE_CONTENU, SITE_NAMES } from '../../data/site-config';
 import { route, type Locale } from '../../i18n/routes';
 import { helpers } from '../../lib/helpers';
 interface Props { lang: Locale }
@@ -13,7 +13,7 @@ const description = T(
   'Where the maximum prices on MazoutMax come from, who answers for them, how often they are read, how the estimate is labelled and what happens when an error is found.');
 const mail = `mailto:${CONTACT_EMAIL}`;
 ---
-<PageLayout title={`${crumb} – ${SITE_NAMES[lang]}`} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: crumb }]} showAuthor={false}>
+<PageLayout updated={DATE_CONTENU} title={`${crumb} – ${SITE_NAMES[lang]}`} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: crumb }]} showAuthor={false}>
   <div class="prose prose-slate max-w-none">
     {lang === 'fr' && <>
       <h1>Charte éditoriale et politique de correction</h1>
@@ -54,6 +54,6 @@ const mail = `mailto:${CONTACT_EMAIL}`;
       <h2>Handling errors</h2><ol><li>Check against the primary source.</li><li>Fix the data or code and add a test.</li><li>New date on the pages concerned.</li></ol>
       <h2>Independence</h2><p>No commercial link with any dealer, filling station or energy supplier. Any such relationship would be stated in the text.</p>
     </>}
-    <p>{T('Voir aussi la', 'Zie ook de', 'See also the')} <a href={route('method', lang)}>{T('méthode de calcul', 'rekenmethode', 'calculation method')}</a>. {T('Version :', 'Versie:', 'Version:')} {H.date(LAST_UPDATED)}.</p>
+    <p>{T('Voir aussi la', 'Zie ook de', 'See also the')} <a href={route('method', lang)}>{T('méthode de calcul', 'rekenmethode', 'calculation method')}</a>. {T('Version :', 'Versie:', 'Version:')} {H.date(DATE_CONTENU)}.</p>
   </div>
 </PageLayout>
